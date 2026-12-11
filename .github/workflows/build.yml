@@ -13,7 +13,9 @@ jobs:
           distribution: temurin
           java-version: 17
       - run: npm install
-      - run: mkdir -p www && cp 8.html www/index.html
+      - run: npm install pyodide@0.26.4 --no-save
+      - run: mkdir -p www/pyodide && cp 8.html www/index.html
+      - run: cp node_modules/pyodide/pyodide.js node_modules/pyodide/pyodide.asm.js node_modules/pyodide/pyodide.asm.wasm node_modules/pyodide/python_stdlib.zip node_modules/pyodide/pyodide-lock.json www/pyodide/
       - run: npx cap add android
       - run: npx cap sync android
       - run: chmod +x gradlew && ./gradlew assembleDebug
