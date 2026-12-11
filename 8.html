@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Kodla: Python’a ilk adım</title>
+<meta name="claude:search" content="Yeni başlayanlar için Türkçe, etkileşimli Python öğrenme uygulaması. Kısa dersler, tarayıcıda çalışan kod editörü, otomatik kontrol ve hazır kademeli ipuçları sunar. Duolingo tarzı küçük adımlı kodlama dersi gibi görünür.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--text:#1d2433;--muted:#667085;--accent:#4f46e5;--accent-t:#fff;--ok:#16a34a;--bad:#dc2626;--code:#0f172a;--code-t:#e2e8f0;--line:#e4e7ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1220;--card:#181c2e;--text:#eef0f8;--muted:#9aa3b8;--accent:#818cf8;--accent-t:#0f1220;--code:#0a0d18;--line:#2a3050}}
+:root[data-theme="dark"]{--bg:#0f1220;--card:#181c2e;--text:#eef0f8;--muted:#9aa3b8;--accent:#818cf8;--accent-t:#0f1220;--code:#0a0d18;--line:#2a3050}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+html,body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+textarea,input{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+textarea::placeholder,input::placeholder{color:var(--muted);opacity:.8}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:0}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:12px}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:99px;padding:6px 12px;font-size:14px;cursor:pointer}
+.chip.on{background:var(--accent);color:var(--accent-t);border-color:var(--accent)}
+.chip.done::after{content:" ✓";color:var(--ok)}
+.chip.on.done::after{color:inherit}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.card h2{font-size:18px;margin:0 0 8px}
+pre,textarea{font:14px/1.5 ui-monospace,Menlo,Consolas,monospace}
+pre{background:var(--code);color:var(--code-t);padding:12px;border-radius:10px;overflow-x:auto;margin:8px 0;white-space:pre-wrap}
+code{background:var(--line);padding:1px 5px;border-radius:5px}
+.task{border-left:4px solid var(--accent);padding-left:10px;margin:12px 0 0}
+.tip{background:var(--line);padding:10px 12px;border-radius:10px;font-size:15px;margin-top:10px}
+textarea{width:100%;min-height:150px;background:var(--code);color:var(--code-t);border:2px solid transparent;border-radius:10px;padding:12px;resize:vertical;tab-size:4}
+textarea:focus{outline:none;border-color:var(--accent)}
+.btns{display:flex;gap:8px;margin-top:10px}
+button.b{flex:1;border:0;border-radius:12px;padding:12px;font-size:16px;font-weight:600;cursor:pointer;background:var(--accent);color:var(--accent-t)}
+button.b.alt{background:var(--card);color:var(--text);border:1px solid var(--line)}
+button.b:disabled{opacity:.5}
+.lbl{font-size:13px;color:var(--muted);margin:12px 0 4px}
+#out{min-height:44px}
+#fb{margin-top:8px;font-weight:600}
+#fb.ok{color:var(--ok)}#fb.bad{color:var(--bad)}
+#hint{white-space:pre-wrap;margin-top:8px;padding:10px;border-radius:10px;background:var(--line);display:none}
+textarea{font-size:16px}button.b{min-height:48px}
+.syms{display:flex;gap:6px;overflow-x:auto;margin-bottom:8px}.syms button{flex:0 0 auto;min-width:40px;height:40px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:8px;font:16px ui-monospace,monospace}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,40px);background:var(--accent);color:var(--accent-t);padding:10px 16px;border-radius:99px;opacity:0;transition:.25s;pointer-events:none;font-weight:600;z-index:20;text-align:center}#toast.show{opacity:1;transform:translate(-50%,0)}
+.cin{display:flex;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}.cin input{flex:1;min-width:0;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text)}.cin button{border:0;border-radius:12px;padding:0 16px;font-size:16px;font-weight:600;background:var(--accent);color:var(--accent-t);cursor:pointer}
+.cf{position:fixed;top:-20px;font-size:22px;z-index:50;pointer-events:none;animation:fall 1.4s ease-in forwards}@keyframes fall{to{transform:translateY(105vh) rotate(360deg);opacity:.6}}
+.ps{color:var(--accent);font:16px/1.5 ui-monospace,Menlo,monospace;padding-top:12px;font-weight:700}#tout .pc{color:#93c5fd}#tout .er{color:#f87171}
+.term{background:var(--code);color:var(--code-t);border-radius:10px;padding:10px 12px;height:320px;overflow-y:auto;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace}.term pre{margin:0;padding:0;background:none;overflow:visible;white-space:pre-wrap;font:inherit;min-height:0}.trow{display:flex;gap:8px}.trow input{flex:1;min-width:0;background:none;border:0;outline:0;color:inherit;font:inherit;font-size:16px;padding:0}.term .pc{color:#93c5fd;font-weight:700}.term .er{color:#f87171}
+.pyd{border-radius:12px;overflow:hidden;background:#050505}.pbar,.pcbar{display:flex;justify-content:space-between;align-items:center;background:#1a2e44;color:#fff;padding:10px 14px}.pbar button,.pcbar button{background:none;border:0;font-size:20px;color:#fff;cursor:pointer}
+.pwrap{position:relative;display:flex;flex:1;min-height:0;background:#050505}
+#termView{position:fixed;inset:0;z-index:30;background:#050505;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+#termView .pyd{flex:1;display:flex;flex-direction:column;min-height:0;border-radius:0}
+#pln{margin:0;padding:10px 6px 10px 10px;background:#050505;color:#6b7280;text-align:right;overflow:hidden;font:15px/22px ui-monospace,Menlo,monospace;min-width:38px;border-right:1px solid #1f2937;border-radius:0;white-space:pre}
+#pcode{flex:1;min-width:0;height:100%;min-height:0;border:0;border-radius:0;background:#050505;color:#e2e8f0;padding:10px;font:15px/22px ui-monospace,Menlo,monospace;white-space:pre;overflow:auto;resize:none;outline:0}
+#prunb{position:absolute;right:14px;bottom:14px;width:56px;height:56px;border-radius:50%;border:0;background:#ffdb6e;color:#333;font-size:24px;box-shadow:0 3px 10px rgba(0,0,0,.5);cursor:pointer}
+.pyd .syms{background:#1a2e44;margin:0;padding:4px}.pyd .syms button{background:none;color:#fff;border:0;border-right:1px solid #94a3b8;border-radius:0;height:36px}
+#pcon{position:fixed;inset:0;z-index:60;background:#000;color:#e5e7eb;display:none;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+.pcb{flex:1;overflow-y:auto;padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px));font:15px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word}
+#pinp{background:none;border:0;outline:0;color:#facc15;font:inherit;font-size:16px;width:60%;padding:0;display:none}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><h1>🐍 Kodla</h1><span id="stats" class="lbl" style="margin:0;font-weight:600"></span></div>
+  <div class="chips"><button class="chip on" id="tabL">📚 Dersler</button><button class="chip" id="tabT">💻 Terminal</button></div>
+  <div id="lessonView">
+  <div id="prog" class="lbl" style="margin:0 0 4px"></div>
+  <div class="bar"><i id="barfill"></i></div>
+  <div class="chips" id="chips"></div>
+  <section class="card">
+    <h2 id="ltitle"></h2>
+    <div id="lbody"></div>
+    <div class="task"><b>Görev:</b> <span id="ltask"></span></div>
+  </section>
+  <section class="card">
+    <div class="syms" id="syms"></div>
+    <textarea id="code" placeholder="# Kodunu buraya yaz" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
+    <div class="btns">
+      <button class="b" id="run">▶ Çalıştır</button>
+      <button class="b alt" id="hintbtn">💡 İpucu al</button>
+    </div>
+    <div class="lbl">Çıktı</div>
+    <pre id="out"></pre>
+    <div id="fb"></div>
+    <div id="hint"></div>
+  </section>
+  <div class="btns" style="margin-bottom:24px"><button class="b alt" id="next" style="display:none">Sonraki ders →</button></div>
+  <div style="text-align:center;margin-bottom:32px"><button id="reset" class="chip">↺ İlerlemeyi sıfırla</button></div>
+  </div>
+  <div id="termView" style="display:none"><div class="pyd"><div class="pbar"><button id="pexit" aria-label="Dersler">←</button><b>new*</b><small id="pstat" style="opacity:.8;font-size:12px"></small><button id="pclr" aria-label="Temizle">🗑</button></div><div class="pwrap"><pre id="pln">1</pre><textarea id="pcode" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea><button id="prunb" aria-label="Çalıştır">▶</button></div><div class="syms" id="psyms"></div></div></div>
+<div id="pcon"><div class="pcbar"><button id="pback" aria-label="Geri">←</button><b>Çıktı</b><button id="prerun" aria-label="Tekrar çalıştır">↻</button></div><div class="pcb"><span id="pout"></span><input id="pinp" autocomplete="off" autocapitalize="off" spellcheck="false"></div></div>
+</main>
+<div id="toast"></div>
+<script>var PYA={};</script>
+<script>
+var LESSONS=[
+{t:"1. Ekrana yazdırma",b:"Bilgisayara bir şey söylemek için <code>print()</code> kullanırız. Parantezin içine, tırnak arasında yazdığın metin ekrana çıkar.<pre>print(\"Selam!\")</pre>",task:"Ekrana tam olarak <code>Merhaba Dünya</code> yazdır.",start:"",exp:"Merhaba Dünya",need:/print/,hints:["print( ) komutunu kullan ve metni tırnak içine al.","Metin tırnak işaretleri arasında olmalı: \"...\"","print(\"Merhaba Dünya\") satırını harf harf aynı yaz."]},
+{t:"2. Değişkenler",b:"Değişken, bir değere verdiğimiz isimdir. Bir kutuya etiket yapıştırmak gibi düşün.<pre>sayi = 4\nprint(sayi + 1)</pre>",task:"<code>elma</code> değişkenine 5, <code>armut</code> değişkenine 3 ver. Sonra ikisinin toplamını yazdır.",start:"elma = \nprint()",exp:"8",need:/elma\s*=\s*5[\s\S]*armut\s*=\s*3|armut\s*=\s*3[\s\S]*elma\s*=\s*5/,hints:["Önce iki değişkeni oluştur, sonra print ile topla.","Toplamak için + işaretini kullan: elma + armut","elma = 5, armut = 3 yaz; sonra print(elma + armut)."]},
+{t:"3. Metinler",b:"Metnin içine değişken koymak için tırnağın önüne <code>f</code> yaz ve değişkeni <code>{ }</code> içine al.<pre>ad = \"Can\"\nprint(f\"Selam {ad}\")</pre>",task:"<code>ad</code> değişkenine \"Ada\" ver ve ekrana <code>Merhaba Ada!</code> yazdır. Metni f ile oluştur.",start:"ad = \n",exp:"Merhaba Ada!",need:/f["']/,hints:["Tırnağın önüne f koy ve ad değişkenini süslü parantezle yaz.","Süslü parantez şöyle: {ad}","print(f\"Merhaba {ad}!\")"]},
+{t:"4. Koşullar (if)",b:"<code>if</code> ile bilgisayara karar verdiririz. İki noktadan sonraki satırlar içeriden (4 boşluk) başlar.<pre>if yas >= 18:\n    print(\"Yetişkin\")\nelse:\n    print(\"Çocuk\")</pre>",task:"<code>puan = 75</code> verilmiş. Puan 50 veya üstüyse <code>Geçtin</code>, değilse <code>Kaldın</code> yazdır.",start:"puan = 75\n",exp:"Geçtin",need:/if[\s\S]*else/,hints:["if ile puanı 50 ile karşılaştır.","Karşılaştırma: puan >= 50. Satır sonunda iki nokta (:) unutma.","if puan >= 50:\n    print(\"Geçtin\")\nelse:\n    print(\"Kaldın\")"]},
+{t:"5. Döngüler",b:"Döngü, bir işi tekrar tekrar yapar. <code>range(1, 4)</code> 1, 2, 3 sayılarını verir (son sayı dahil değil).<pre>for i in range(1, 4):\n    print(i)</pre>",task:"1’den 5’e kadar (5 dahil) sayıları alt alta yazdır.",start:"",exp:"1\n2\n3\n4\n5",need:/for/,hints:["for ile range kullan.","5 dahil olsun diye range’in ikinci sayısı 6 olmalı.","for i in range(1, 6):\n    print(i)"]},
+{t:"6. Listeler",b:"Liste, birden fazla şeyi tek isim altında tutar. <code>append</code> sona eleman ekler, <code>len</code> eleman sayısını verir.<pre>sayilar = [1, 2]\nsayilar.append(3)\nprint(sayilar)</pre>",task:"<code>renkler = [\"kırmızı\", \"mavi\"]</code> listesine <code>\"yeşil\"</code> ekle ve listenin kaç elemanı olduğunu yazdır.",start:"renkler = [\"kırmızı\", \"mavi\"]\n",exp:"3",need:/append/,hints:["Önce append ile yeni rengi ekle, sonra len kullan.","renkler.append(...) şeklinde yazılır, parantez içine eklenecek metin gelir.","renkler.append(\"yeşil\")\nprint(len(renkler))"]},
+{t:"7. While döngüsü",b:"<code>while</code>, koşul doğru olduğu sürece tekrar eder. Koşulu bitirmeyi unutma, yoksa sonsuza kadar döner!<pre>x = 1\nwhile x <= 2:\n    print(x)\n    x += 1</pre>",task:"<code>sayac = 3</code> verilmiş. 3’ten 1’e kadar geri sayarak alt alta yazdır.",start:"sayac = 3\n",exp:"3\n2\n1",need:/while/,hints:["while ile sayac sıfırdan büyük olduğu sürece tekrar et.","Döngünün içinde sayacı her seferinde 1 azalt: sayac -= 1","while sayac > 0:\n    print(sayac)\n    sayac -= 1"]},
+{t:"8. Fonksiyonlar",b:"Fonksiyon, bir işe verdiğin isimdir. <code>def</code> ile tanımlanır, <code>return</code> ile sonuç döndürür.<pre>def selam(ad):\n    return f\"Selam {ad}\"\nprint(selam(\"Can\"))</pre>",task:"<code>kare</code> adında, verilen sayının karesini döndüren bir fonksiyon yaz. Sonra <code>kare(6)</code> sonucunu yazdır.",start:"",exp:"36",need:/def\s+kare[\s\S]*return/,hints:["def kare(x): ile başla ve içeride return kullan.","Karesi için x * x işlemini döndür.","def kare(x):\n    return x * x\nprint(kare(6))"]},
+{t:"9. Metin metotları",b:`Metinlerin hazır komutları vardır: <code>.upper()</code> büyük, <code>.lower()</code> küçük harf yapar, <code>.strip()</code> baştaki ve sondaki boşlukları siler.<pre>ad = 'can'\nprint(ad.upper())</pre>`,task:"<code>ad = 'ada'</code> verilmiş. Büyük harflerle yazdır.",start:"ad = 'ada'\n",exp:"ADA",need:/upper *[(]/,hints:["Metnin sonuna bir nokta ve komut ekle.","Büyük harf komutu .upper() şeklinde yazılır.","print(ad.upper())"]}
+];
+
+function K(t,s,e,n,h){return {task:t,start:s,exp:e,need:n,hints:h}}
+var MORE=[
+[K("Alt alta iki satır yazdır: <code>Merhaba</code> ve <code>Python</code>.","","Merhaba\nPython",/print[^]*print/,["İki ayrı print satırı yaz.","Her print kendi satırına yazar.","print('Merhaba')\nprint('Python')"]),
+K("<code>print(2 + 3)</code> yazarak toplamı ekrana yazdır. Sayılar tırnaksız olunca hesaplanır!","","5",/print *[(] *2 *[+] *3/,["Sayıları tırnak içine alma.","print(2 + 3) şeklinde yaz.","print(2 + 3)"]),
+K("Tek bir print ile <code>Yaş: 10</code> yazdır. Virgül, değerleri araya boşluk koyarak birleştirir.","","Yaş: 10",/print *[(].*,/,["print içine iki değer yaz, aralarına virgül koy.","Biri metin (tırnaklı), diğeri sayı olsun.","print('Yaş:', 10)"])],
+[K("<code>ad</code> değişkenine <code>'Can'</code> metnini ver ve yazdır.","","Can",/ad *= *["']Can["']/,["Önce ad = ... ile değişkeni oluştur.","Metinler tırnak içinde yazılır.","ad = 'Can'\nprint(ad)"]),
+K("<code>sayi = 10</code> verilmiş. Sayıyı 5 artırıp yazdır: <code>sayi = sayi + 5</code>.","sayi = 10\n","15",/sayi *= *sayi *[+] *5/,["Değişken kendi değerini kullanarak güncellenebilir.","sayi = sayi + 5 satırını yaz, sonra yazdır.","sayi = sayi + 5\nprint(sayi)"]),
+K("<code>en = 4</code> ve <code>boy = 6</code> verilmiş. Çarpımı <code>alan</code> değişkenine koyup yazdır.","en = 4\nboy = 6\n","24",/alan *= *en *[*] *boy/,["Çarpma işareti * dır.","alan = en * boy","alan = en * boy\nprint(alan)"])],
+[K("<code>ad = 'Ada'</code> ve <code>yas = 12</code> verilmiş. f ile <code>Ada 12 yaşında</code> yazdır.","ad = 'Ada'\nyas = 12\n","Ada 12 yaşında",/f["']/,["f harfini tırnaktan hemen önce yaz.","İki değişkeni de süslü parantezle koy.","print(f'{ad} {yas} yaşında')"]),
+K("<code>len('abc')</code> harf sayısını verir. <code>'Python'</code> kelimesinin kaç harf olduğunu yazdır.","","6",/len *[(]/,["len( ) komutunu kullan.","Parantez içine metni yaz.","print(len('Python'))"]),
+K("<code>+</code> metinleri birleştirir. <code>'Merhaba'</code>, bir boşluk ve <code>'Dünya'</code> metnini birleştirip yazdır.","","Merhaba Dünya",/[+]/,["Üç parçayı + ile bağla: kelime, boşluk, kelime.","Boşluk da bir metindir: ' '","print('Merhaba' + ' ' + 'Dünya')"])],
+[K("<code>sayi = 7</code> verilmiş. Çiftse <code>Çift</code>, değilse <code>Tek</code> yazdır. İpucu: <code>sayi % 2 == 0</code> çift demektir (<code>%</code> bölümden kalanı verir).","sayi = 7\n","Tek",/if[^]*%/,["Sayıyı 2’ye bölünce kalan 0 ise çifttir.","if sayi % 2 == 0: ... else: ...","if sayi % 2 == 0:\n    print('Çift')\nelse:\n    print('Tek')"]),
+K("<code>puan = 85</code> verilmiş. 90 ve üstü <code>A</code>, 70 ve üstü <code>B</code>, diğerleri <code>C</code> yazdır. Araya <code>elif</code> gerekir.","puan = 85\n","B",/elif/,["Önce en yüksek koşulu kontrol et.","if puan >= 90 / elif puan >= 70 / else","if puan >= 90:\n    print('A')\nelif puan >= 70:\n    print('B')\nelse:\n    print('C')"]),
+K("<code>yas = 20</code> ve <code>bilet = True</code> verilmiş. İkisi de doğruysa <code>Girebilirsin</code> yazdır. <code>and</code> “ikisi de doğruysa” demektir.","yas = 20\nbilet = True\n","Girebilirsin",/and/,["Koşulda yas >= 18 ve bilet birlikte kontrol edilir.","if yas >= 18 and bilet:","if yas >= 18 and bilet:\n    print('Girebilirsin')"])],
+[K("2, 4, 6, 8, 10 sayılarını alt alta yazdır. <code>range(2, 11, 2)</code> üçüncü sayıyla ikişer ikişer atlar.","","2\n4\n6\n8\n10",/range *[(][^)]*,[^)]*,/,["range’e üç sayı ver: başlangıç, bitiş, adım.","Bitiş 10 dahil olsun diye 11 yaz.","for i in range(2, 11, 2):\n    print(i)"]),
+K("1’den 5’e kadar sayıların toplamını bul ve yazdır. <code>toplam += i</code> toplamı büyütür.","toplam = 0\n","15",/for[^]*toplam *[+]=/,["Döngüde her sayıyı toplama ekle.","for i in range(1, 6): toplam += i","toplam = 0\nfor i in range(1, 6):\n    toplam += i\nprint(toplam)"]),
+K("<code>range(3)</code> üç kez tekrar eder. <code>Python</code> kelimesini 3 kez alt alta yazdır.","","Python\nPython\nPython",/range *[(] *3 *[)]/,["range(3) ile döngü kur.","print döngünün içinde, girintili olmalı.","for i in range(3):\n    print('Python')"])],
+[K("<code>sayilar = [4, 8, 15]</code> listesindeki sayıları alt alta yazdır (for ile).","sayilar = [4, 8, 15]\n","4\n8\n15",/for[^]*in *sayilar/,["for ile listenin üzerinden geç.","for s in sayilar:","for s in sayilar:\n    print(s)"]),
+K("Listenin ilk elemanını yazdır. <code>sayilar[0]</code> ilk elemandır, sayma 0’dan başlar.","sayilar = [4, 8, 15]\n","4",/sayilar *[[] *0/,["Köşeli parantez içine sıra numarasını yaz.","İlk elemanın numarası 0’dır.","print(sayilar[0])"]),
+K("Listedeki sayıların toplamını döngüyle bulup yazdır.","sayilar = [4, 8, 15]\ntoplam = 0\n","27",/for/,["toplam her turda büyüsün.","for s in sayilar: toplam += s","for s in sayilar:\n    toplam += s\nprint(toplam)"])],
+[K("<code>x = 1</code> verilmiş. x 4’ü geçene kadar 1, 2, 3, 4 yazdır.","x = 1\n","1\n2\n3\n4",/while/,["Koşul: x <= 4","Her turda x += 1 yapmayı unutma.","while x <= 4:\n    print(x)\n    x += 1"]),
+K("<code>para = 10</code>. Para 40’tan az olduğu sürece 10 ekle, sonunda yazdır.","para = 10\n","40",/while/,["Koşul: para < 40","Döngüde para += 10","while para < 40:\n    para += 10\nprint(para)"]),
+K("<code>sayi = 1</code>. sayi 100’den küçükken yazdır ve 2 ile çarp (1, 2, 4, 8 …).","sayi = 1\n","1\n2\n4\n8\n16\n32\n64",/while/,["Koşul: sayi < 100","Döngüde sayi *= 2","while sayi < 100:\n    print(sayi)\n    sayi *= 2"])],
+[K("<code>selam(ad)</code> fonksiyonu yaz, <code>Merhaba Ada!</code> gibi bir metin döndürsün. <code>print(selam('Ada'))</code> yazdır.","","Merhaba Ada!",/def *selam[^]*return/,["def selam(ad): ile başla.","return f'Merhaba {ad}!'","def selam(ad):\n    return f'Merhaba {ad}!'\nprint(selam('Ada'))"]),
+K("<code>topla(a, b)</code> iki sayıyı toplayıp döndürsün. <code>topla(3, 4)</code> sonucunu yazdır.","","7",/def *topla[^]*return/,["Fonksiyonun iki parametresi olsun: a ve b.","return a + b","def topla(a, b):\n    return a + b\nprint(topla(3, 4))"]),
+K("<code>buyuk(a, b)</code> büyük olan sayıyı döndürsün (if kullan). <code>buyuk(5, 9)</code> sonucunu yazdır.","","9",/def *buyuk[^]*if[^]*return/,["Fonksiyonun içinde a > b mi diye bak.","Büyük olanı return ile geri ver.","def buyuk(a, b):\n    if a > b:\n        return a\n    return b\nprint(buyuk(5, 9))"])],
+[K("<code>ad = 'Ada'</code> verilmiş. <code>.lower()</code> ile küçük harflerle yazdır.","ad = 'Ada'\n","ada",/lower *[(]/,["Metnin sonuna .lower() ekle.","ad.lower() yeni bir metin verir, onu yazdır.","print(ad.lower())"]),
+K("<code>'  selam  '</code> metnindeki baştaki ve sondaki boşlukları <code>.strip()</code> ile silip yazdır.","","selam",/strip *[(]/,["Metnin hemen sonuna .strip() ekle.","print içinde metin.strip() kullan.","print('  selam  '.strip())"]),
+K("<code>//</code> bölümün tam kısmını verir. 17’yi 5’e bölüp tam kısmını yazdır.","","3",/\/\//,["İki bölme işareti kullan: //","17 // 5 işlemini yazdır.","print(17 // 5)"])]
+];
+var TIPS=["En sık hata: açtığın tırnağı ya da parantezi kapatmayı unutmak. Her açılanı kapat.","Değişken adında boşluk olmaz ve sayıyla başlamaz. yas, toplam gibi anlamlı isimler seç.","Python’da '5' bir metin, 5 bir sayıdır. '5' + '5' sonucu 55 olur, 10 değil!","Girinti (4 boşluk) çok önemlidir: bir kodun hangi koşula ait olduğunu girinti belirler.","range(5) sayıları 0, 1, 2, 3, 4 verir. Bitiş sayısı dahil değildir.","Listede sayma 0’dan başlar: ilk eleman [0]’dır. Programcıların en sık şaşırdığı şey budur.","while’da koşulu değiştirmeyi unutursan program sonsuza kadar döner. Buna sonsuz döngü denir.","Fonksiyonlar kodu yeniden kullanmanı sağlar: bir kez yaz, istediğin kadar çağır.","Metin komutları yeni bir metin döndürür: ad.upper() ad’ın kendisini değiştirmez, sonucu verir."];
+LESSONS.forEach(function(L,i){L.tasks=[{task:L.task,start:L.start,exp:L.exp,need:L.need,hints:L.hints}].concat(MORE[i]||[]);L.b+='<div class="tip">💡 '+TIPS[i]+'</div>';});
+var ti=0;function T(){return LESSONS[cur].tasks[ti]}
+
+/* Minik Python → JS çevirici (yalnızca başlangıç seviyesi komutlar) */
+function ex(s){
+  return __post(s.split(/(f?"(?:[^"\\]|\\.)*"|f?'(?:[^'\\]|\\.)*')/).map(function(p,i){
+    if(i%2){
+      if(p[0]==="f"){var q=p.slice(2,-1).replace(/`/g,"\\`");return "`"+q.replace(/\{([^}]*)\}/g,function(_,e){var f=e.match(/^(.*[^:]):([<>^]?\d*,?(?:\.\d+)?[fd%]?)$/);return f?"${__fmt("+ex(f[1])+",\""+f[2]+"\")}":"${__str("+ex(e)+")}"})+"`";}
+      return p;
+    }
+    return p.replace(/\bTrue\b/g,"true").replace(/\bFalse\b/g,"false").replace(/\bNone\b/g,"null")
+      .replace(/\band\b/g,"&&").replace(/\bor\b/g,"||").replace(/\bnot\b/g,"!")
+      .replace(/\bprint\(/g,"__print(").replace(/\binput\(/g,"__input(").replace(/\blen\(/g,"__len(").replace(/\bstr\(/g,"__str(")
+      .replace(/\bint\(/g,"__int(").replace(/\bfloat\(/g,"__float(").replace(/\brange\(/g,"__range(")
+      .replace(/\.append\(/g,".push(").replace(/\.upper\(\)/g,".toUpperCase()").replace(/\.lower\(\)/g,".toLowerCase()").replace(/\.strip\(\)/g,".trim()").replace(/([\w.]+)\s*\/\/\s*([\w.]+)/g,"Math.floor($1/$2)").replace(/([\w.]+)\s*\/\s*([\w.]+)/g,"__div($1,$2)");
+  }).join(""));
+}
+function __post(r){var S=[];r=r.replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`/g,function(x){S.push(x);return "__S"+(S.length-1)+"__"});
+r=r.replace(/(\w+)\[(-\d+)\]/g,"__at($1,$2)").replace(/(__S\d+__)\s*\*\s*(\w+)/g,"__mul($1,$2)").replace(/([\w.]+)\s*!\s*in\s+(\[[^\]]*\]|[\w.]+(?:\([^()]*\))?)/g,"!__in($1,$2)").replace(/([\w.]+)\s+in\s+(\[[^\]]*\]|[\w.]+(?:\([^()]*\))?)/g,"__in($1,$2)");
+return r.replace(/__S(\d+)__/g,function(_,i){return S[i]})}
+function stripC(l){var q=null;for(var i=0;i<l.length;i++){var c=l[i];if(q){if(c==="\\")i++;else if(c===q)q=null;}else if(c==='"'||c==="'")q=c;else if(c==="#")return l.slice(0,i);}return l;}
+function py2js(src){
+  var out=[],st=[],m,post={},exc={};
+  src.replace(/\t/g,"    ").split("\n").forEach(function(raw,idx,arr){
+    var l=stripC(raw).replace(/\s+$/,"");if(!l.trim())return;
+    var ind=l.match(/^ */)[0].length,t=l.trim();
+    while(st.length&&ind<=st[st.length-1]){var pi=st.pop();out.push("}"+(post[pi]||""));post[pi]=""}
+    if(t==="try:"){out.push("try {");st.push(ind);}
+    else if(m=t.match(/^except(?:\s+(.*?))?(?:\s+as\s+(\w+))?\s*:$/)){
+      var nx=null;for(var j=idx+1;j<arr.length;j++){var ll=stripC(arr[j].replace(/\t/g,"    ")).replace(/\s+$/,"");if(ll.trim()){nx=ll;break}}
+      var last=!(nx&&nx.match(/^ */)[0].length===ind&&/^\s*except\b/.test(nx)),nm=(m[1]||"").match(/\w+/g);
+      out.push((exc[ind]?"else if (":"catch (__e) {__e=__pe(__e);if (")+(nm?"__m(__e,"+JSON.stringify(nm)+")":"true")+") {"+(m[2]?"var "+m[2]+"=__e;":""));
+      exc[ind]=!last;if(last)post[ind]="else{throw __e}}";st.push(ind);
+    }
+    else if(t==="finally:"){out.push("finally {");st.push(ind);}
+    else if(t==="pass"){out.push(";");}
+    else if(m=t.match(/^raise\s+(\w+)(?:\((.*)\))?$/)){out.push('throw {py:"'+m[1]+'",msg:'+(m[2]?"__str("+ex(m[2])+")":'""')+'};');}
+    else if(m=t.match(/^(if|while)\s+(.*):$/)){out.push((m[1]==="while"?"while (__tick() && (":"if (")+ex(m[2])+(m[1]==="while"?"))":")")+" {");st.push(ind);}
+    else if(m=t.match(/^elif\s+(.*):$/)){out.push("else if ("+ex(m[1])+") {");st.push(ind);}
+    else if(t==="else:"){out.push("else {");st.push(ind);}
+    else if(m=t.match(/^def\s+(\w+)\((.*)\):$/)){out.push("function "+m[1]+"("+m[2]+") {");st.push(ind);}
+    else if(m=t.match(/^for\s+(\w+)\s+in\s+(.*):$/)){out.push("for (var "+m[1]+" of "+ex(m[2])+") {");st.push(ind);}
+    else if(m=t.match(/^(\w+)\s*([+\-*\/]=)\s*(.*)$/)){out.push(m[1]+" "+m[2]+" "+ex(m[3])+";");}
+    else if(m=t.match(/^(\w+)\s*=(?!=)\s*(.*)$/)){out.push("var "+m[1]+" = "+ex(m[2])+";");}
+    else out.push(ex(t)+";");
+  });
+  while(st.length){var pi=st.pop();out.push("}"+(post[pi]||""));post[pi]=""}
+  return out.join("\n");
+}
+function rep(v){return typeof v==="string"?"'"+v+"'":__str(v);}
+function __str(v){if(v&&v.py!==undefined)return v.msg;if(v===true)return "True";if(v===false)return "False";if(v===null||v===undefined)return "None";if(Array.isArray(v))return "["+v.map(rep).join(", ")+"]";return String(v);}
+function runPy(src,inp){
+  var out="",n=0,k=0;
+  var env={__print:function(){out+=[].slice.call(arguments).map(__str).join(" ")+"\n";},__str:__str,
+    __len:function(x){return x.length},__int:function(x){if(typeof x==="number")return Math.trunc(x);var t=String(x).trim();if(!/^[+-]?\d+$/.test(t))throw {py:"ValueError",msg:"invalid literal for int() with base 10: '"+x+"'"};return parseInt(t,10)},__float:function(x){if(typeof x==="number")return x;var t=String(x).trim();if(t===""||isNaN(Number(t)))throw {py:"ValueError",msg:"could not convert string to float: '"+x+"'"};return Number(t)},
+    __range:function(a,b,c){c=c||1;if(b===undefined){b=a;a=0}var r=[];for(var i=a;c>0?i<b:i>b;i+=c)r.push(i);return r;},
+    __show:function(v){if(v!==undefined&&v!==null)env.__print(rep(v))},repr:rep,__at:function(a,i){return a[a.length+i]},__mul:function(s,k){return s.repeat(k)},sum:function(a){return a.reduce(function(x,y){return x+y},0)},max:function(){var a=arguments.length===1?arguments[0]:[].slice.call(arguments);return Math.max.apply(null,a)},min:function(){var a=arguments.length===1?arguments[0]:[].slice.call(arguments);return Math.min.apply(null,a)},abs:Math.abs,round:function(x,d){if(d===undefined)return Math.round(x);var f=Math.pow(10,d);return Math.round(x*f)/f},sorted:function(a){return a.slice().sort(function(x,y){return x>y?1:x<y?-1:0})},__div:function(a,b){if(b===0)throw {py:"ZeroDivisionError",msg:"division by zero"};return a/b},__in:function(a,b){return b.indexOf(a)>=0},__m:function(e,n){return n.indexOf("Exception")>=0||n.indexOf("BaseException")>=0||n.indexOf(e.py)>=0},__pe:function(e){if(e&&(e.need!==undefined||e.message==="LOOP"))throw e;if(e&&e.py)return e;var n="Exception",m=String(e&&e.message||e),q;if(e instanceof ReferenceError){n="NameError";q=m.match(/(\w+) is not defined/);m="name '"+(q?q[1]:"?")+"' is not defined"}else if(e instanceof TypeError)n="TypeError";return {py:n,msg:m}},__fmt:function(v,sp){var m=sp.match(/^([<>^]?)(\d*)(,?)(?:\.(\d+))?([fd%]?)$/),s;if(!m)return __str(v);if(m[5]==="f"&&m[4]!==undefined)s=Number(v).toFixed(+m[4]);else if(m[5]==="%")s=(v*100).toFixed(m[4]===undefined?6:+m[4])+"%";else if(m[5]==="d")s=String(Math.trunc(v));else s=__str(v);if(m[3]){var q=s.split(".");q[0]=q[0].replace(/\B(?=(\d{3})+(?!\d))/g,",");s=q.join(".")}var w=+m[2]||0;if(s.length<w){var d=w-s.length,al=m[1]||(typeof v==="number"?">":"<");s=al===">"?" ".repeat(d)+s:al==="^"?" ".repeat(d>>1)+s+" ".repeat(d-(d>>1)):s+" ".repeat(d)}return s},__input:function(p){p=p===undefined?"":p;if(!inp)throw new Error("input() sadece Terminal sekmesinde çalışır");if(k<inp.length){out+=p+inp[k]+"\n";return inp[k++]}out+=p;throw {need:p}},__tick:function(){if(++n>20000)throw new Error("LOOP");return true;}};
+  try{
+    var js=py2js(src);
+    new Function(Object.keys(env).join(","),js).apply(null,Object.keys(env).map(function(k){return env[k]}));
+    return {out:out,err:null};
+  }catch(e){
+    if(e&&e.need!==undefined)return {out:out,err:null,need:e.need};if(e&&e.py)return {out:out,err:e.py+": "+e.msg};var msg=String(e&&e.message||e),m;
+    if(msg==="LOOP")msg="Döngün hiç bitmiyor gibi görünüyor. Döngüyü bitiren bir koşul var mı?";
+    else if(e instanceof SyntaxError)msg="Yazım hatası: tırnakları, parantezleri ve satır sonundaki iki noktaları (:) kontrol et.";
+    else if(m=msg.match(/(\w+) is not defined/))msg="“"+m[1]+"” diye bir şey tanımlamamışsın. Adı doğru yazdın mı?";
+    else msg="Bir hata oldu: "+msg;
+    return {out:out,err:msg};
+  }
+}
+
+/* Uygulama */
+var cur=0,done={},hintLv=0,lastOut="",lastErr="";
+var $=function(i){return document.getElementById(i)};
+try{done=JSON.parse(localStorage.getItem("kodla-done")||"{}")}catch(e){done={}}
+function save(){try{localStorage.setItem("kodla-done",JSON.stringify(done))}catch(e){}}
+var meta={d:"",n:0,xp:0};
+try{meta=JSON.parse(localStorage.getItem("kodla-meta")||"null")||meta}catch(e){}
+function toast(m){var t=$("toast");t.textContent=m;t.className="show";setTimeout(function(){t.className=""},2800)}
+function renderStats(){$("stats").textContent="🔥 "+meta.n+"   ⭐ "+meta.xp+" XP"}
+function award(){
+  var td=new Date().toISOString().slice(0,10),y=new Date(Date.now()-864e5).toISOString().slice(0,10);
+  if(meta.d!==td){meta.n=meta.d===y?meta.n+1:1;meta.d=td}
+  var gain=hintLv?10:20;meta.xp+=gain;
+  try{localStorage.setItem("kodla-meta",JSON.stringify(meta))}catch(e){}
+  var c=Object.keys(done).length,msg="+"+gain+" XP";
+  if(c===1)msg="🏅 Rozet: İlk Adım! +"+gain+" XP";
+  if(c===4)msg="🏅 Rozet: Yarı Yol! +"+gain+" XP";
+  if(c===LESSONS.length)msg="🏆 Python Çırağı oldun! Artık Terminal sekmesinde serbestçe kod yazabilirsin.";
+  if(meta.xp>=100&&meta.xp-gain<100)msg="🏅 Rozet: 100 XP! +"+gain+" XP";toast(msg);renderStats();
+}
+function render(){
+  var L=LESSONS[cur];
+  $("chips").innerHTML="";
+  LESSONS.forEach(function(x,i){var b=document.createElement("button");b.className="chip"+(i===cur?" on":"")+(done[i]?" done":"");b.textContent=x.t.split(". ")[0]+" · "+x.t.split(". ")[1];b.onclick=function(){cur=i;ti=0;render()};$("chips").appendChild(b);});
+  var c=Object.keys(done).length;
+  $("prog").textContent=c+"/"+LESSONS.length+" tamamlandı";
+  $("barfill").style.width=(c/LESSONS.length*100)+"%";
+  $("ltitle").textContent=L.t;$("lbody").innerHTML=L.b;var K2=T();$("ltask").innerHTML="<small>("+(ti+1)+"/"+L.tasks.length+")</small> "+K2.task;
+  $("code").value=K2.start;$("out").textContent="";$("fb").textContent="";$("fb").className="";
+  $("hint").style.display="none";$("next").style.display="none";$("next").textContent="Sonraki görev →";
+  hintLv=0;lastOut="";lastErr="";$("hintbtn").textContent="💡 İpucu al";
+}
+function nl(s){return s.replace(/[ \t]+$/gm,"").replace(/\s+$/,"")}
+function boom(){for(var i=0;i<18;i++){var s=document.createElement("span");s.className="cf";s.textContent=["🎉","⭐","✨","🐍"][i%4];s.style.left=Math.random()*95+"%";s.style.animationDelay=Math.random()*.4+"s";document.body.appendChild(s);setTimeout(function(x){x.remove()},2200,s);}}
+$("run").onclick=function(){
+  var L=T(),code=$("code").value,r=runPy(code);
+  lastOut=r.out;lastErr=r.err||"";
+  $("out").textContent=r.out+(r.err?"\n⚠ "+r.err:"");
+  var fb=$("fb");
+  if(r.err){fb.className="bad";fb.textContent="Küçük bir hata var, birlikte çözeriz. İpucu alabilirsin.";return;}
+  var okOut=nl(r.out)===L.exp;if(okOut&&L.need.test(code)){
+    fb.className="ok";boom();var last=ti>=LESSONS[cur].tasks.length-1;fb.textContent=last?"🎉 Harika! Dersi tamamladın.":"🎉 Doğru! Sıradaki göreve geçebilirsin.";
+    if(last&&!done[cur]){done[cur]=true;award();}save();
+    var c=Object.keys(done).length;$("prog").textContent=c+"/"+LESSONS.length+" tamamlandı";$("barfill").style.width=(c/LESSONS.length*100)+"%";
+    if(!last||cur<LESSONS.length-1){$("next").textContent=last?"Sonraki ders →":"Sonraki görev →";$("next").style.display="block";}
+  }else{fb.className="bad";fb.textContent=okOut?"Çıktı doğru 👏 ama bu görevde dersin yeni konusunu kullanman bekleniyor. Görevi tekrar oku.":"Henüz tam değil. Çıktını görevle karşılaştır, istersen ipucu al.";}
+};
+$("next").onclick=function(){if(ti<LESSONS[cur].tasks.length-1){ti++;render();}else if(cur<LESSONS.length-1){cur++;ti=0;render();}window.scrollTo(0,0);};
+$("hintbtn").onclick=function(){var L=T(),h=$("hint");hintLv=Math.min(hintLv+1,3);h.style.display="block";h.textContent=(hintLv===3?"✅ Çözüm:\n":"💡 ")+L.hints[hintLv-1];$("hintbtn").textContent=hintLv===2?"👀 Çözümü göster":"💡 İpucu al";};
+$("code").addEventListener("keydown",function(e){
+  if(e.key==="Tab"){e.preventDefault();var t=this,s=t.selectionStart;t.value=t.value.slice(0,s)+"    "+t.value.slice(t.selectionEnd);t.selectionStart=t.selectionEnd=s+4;}
+});
+function mkSyms(sy,id){
+["⇥","(",")","\"","'",":","=","[","]","{","}","+","#"].forEach(function(k){var b=document.createElement("button");b.textContent=k;b.onpointerdown=function(e){e.preventDefault();var t=$(id),s=t.selectionStart,v=k==="⇥"?"    ":k;t.value=t.value.slice(0,s)+v+t.value.slice(t.selectionEnd);t.selectionStart=t.selectionEnd=s+v.length;t.focus();t.dispatchEvent(new Event("input"));};sy.appendChild(b);});}
+mkSyms($("syms"),"code");mkSyms($("psyms"),"pcode");
+document.addEventListener("contextmenu",function(e){if(!/^(TEXTAREA|INPUT)$/.test(e.target.tagName))e.preventDefault()});
+var rt;$("reset").onclick=function(){var b=this;if(b.dataset.s){clearTimeout(rt);done={};meta={d:"",n:0,xp:0};try{localStorage.removeItem("kodla-done");localStorage.removeItem("kodla-meta")}catch(e){}b.dataset.s="";b.textContent="↺ İlerlemeyi sıfırla";cur=0;ti=0;render();renderStats();toast("İlerleme sıfırlandı");}else{b.dataset.s="1";b.textContent="Emin misin? Tekrar dokun";rt=setTimeout(function(){b.dataset.s="";b.textContent="↺ İlerlemeyi sıfırla"},3000);}};
+function tab(t){if(t)pyLoad();$("lessonView").style.display=t?"none":"";$("termView").style.display=t?"flex":"none";$("tabL").className="chip"+(t?"":" on");$("tabT").className="chip"+(t?" on":"");window.scrollTo(0,0);}
+$("tabL").onclick=function(){tab(0)};$("pexit").onclick=function(){tab(0)};$("tabT").onclick=function(){tab(1)};
+var pc=$("pcode"),pln=$("pln"),psrc="",pin=[];
+try{pc.value=localStorage.getItem("kodla-py")||""}catch(e){}
+function pnum(){var n=pc.value.split("\n").length,a=[];for(var i=1;i<=n;i++)a.push(i);pln.textContent=a.join("\n");pln.scrollTop=pc.scrollTop;try{localStorage.setItem("kodla-py",pc.value)}catch(e){}}
+function pent(){var s=pc.selectionStart,v=pc.value,cur=v.slice(v.lastIndexOf("\n",s-1)+1,s),add="\n"+" ".repeat(cur.match(/^ */)[0].length+(/:\s*$/.test(cur)?4:0));pc.value=v.slice(0,s)+add+v.slice(pc.selectionEnd);pc.selectionStart=pc.selectionEnd=s+add.length;pnum()}
+pc.addEventListener("input",pnum);pc.addEventListener("scroll",function(){pln.scrollTop=pc.scrollTop});
+pc.addEventListener("beforeinput",function(e){if(e.inputType==="insertLineBreak"||e.inputType==="insertParagraph"){e.preventDefault();pent()}});
+pc.addEventListener("keydown",function(e){var t=this,s=t.selectionStart,v=t.value,pre=v.slice(0,s),lp=pre.slice(pre.lastIndexOf("\n")+1);
+ if(e.key==="Enter"){e.preventDefault();pent()}
+ else if(e.key==="Tab"){e.preventDefault();t.value=pre+"    "+v.slice(t.selectionEnd);t.selectionStart=t.selectionEnd=s+4;pnum()}
+ else if(e.key==="Backspace"&&s===t.selectionEnd&&lp.length>0&&lp.trim()===""){e.preventDefault();var n=lp.length%4||4;t.value=v.slice(0,s-n)+v.slice(s);t.selectionStart=t.selectionEnd=s-n;pnum()}
+});
+function pshow(){var r=pyRun(),o=$("pout"),i=$("pinp");
+ if(r.need!==undefined){o.textContent=r.out;i.style.display="inline-block";i.value="";i.focus()}
+ else{o.textContent=r.out+(r.err?"\n⚠ "+r.err:"")+"\n[Program bitti]";i.style.display="none"}
+ o.parentNode.scrollTop=1e9}
+function prun(){psrc=pc.value;pin=[];$("pcon").style.display="flex";pshow()}
+$("prunb").onclick=prun;$("prerun").onclick=prun;$("pback").onclick=function(){$("pcon").style.display="none"};
+$("pinp").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();pin.push(this.value);pshow()}});
+$("pclr").onclick=function(){var b=this;if(!pc.value)return;if(b.dataset.s){pc.value="";pnum();b.dataset.s="";b.textContent="🗑"}else{b.dataset.s="1";b.textContent="Sil?";setTimeout(function(){b.dataset.s="";b.textContent="🗑"},3000)}};
+var PY=null,PYS="idle",PYV="https://cdn.jsdelivr.net/npm/pyodide@0.26.4/";
+var PYHELP=String.raw`import sys, io, traceback, linecache
+def __run(src, inputs):
+    out = io.StringIO()
+    pos = [0]
+    cnt = [0]
+    class NeedInput(BaseException):
+        pass
+    def inp(prompt=""):
+        out.write(str(prompt))
+        if pos[0] < len(inputs):
+            v = inputs[pos[0]]
+            pos[0] += 1
+            out.write(v + "\n")
+            return v
+        raise NeedInput()
+    def tr(frame, event, arg):
+        if event == "line":
+            cnt[0] += 1
+            if cnt[0] > 3000000:
+                raise RuntimeError("Program çok uzun sürdü, sonsuz döngü olabilir")
+        return tr
+    linecache.cache["<program>"] = (len(src), None, src.splitlines(True), "<program>")
+    g = {"__name__": "__main__", "input": inp}
+    old = sys.stdout
+    sys.stdout = out
+    need = False
+    err = None
+    try:
+        sys.settrace(tr)
+        exec(compile(src, "<program>", "exec"), g)
+    except NeedInput:
+        need = True
+    except SystemExit:
+        pass
+    except BaseException:
+        sys.settrace(None)
+        err = "".join(l for l in traceback.format_exc().splitlines(True) if '"<exec>"' not in l)
+    finally:
+        sys.settrace(None)
+        sys.stdout = old
+    return [out.getvalue(), need, err]
+`;
+function setStat(x){$("pstat").textContent=x}
+function pyFail(e){PYS="fail";setStat("⚙ Basit mod: "+String(e&&e.message||e).slice(0,40))}
+function pyLoad(){
+ if(PYS!=="idle")return;PYS="loading";setStat("⏳ Python yükleniyor…");
+ (async function(){
+  if(!Object.keys(PYA).length){
+   var cdn="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/",loc=new URL("pyodide/",location.href).href,idx=loc;
+   function ldS(src){return new Promise(function(ok,no){var sc=document.createElement("script");sc.src=src;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
+   try{await ldS(loc+"pyodide.js")}catch(e){idx=cdn;await ldS(cdn+"pyodide.js")}
+   var q=await loadPyodide({indexURL:idx});
+   q.runPython(PYHELP);PY=q;PYS="ok";setStat("🐍 Python");return;
+  }
+  var B={};
+  for(var k in PYA){
+   var bin=atob(PYA[k]),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+   B[k]=await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+   PYA[k]="";
+  }
+  function ld(buf){return new Promise(function(ok,no){var sc=document.createElement("script");sc.src=URL.createObjectURL(new Blob([buf],{type:"text/javascript"}));sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
+  await ld(B["pyodide.asm.js"]);await ld(B["pyodide.js"]);
+  var base="https://kodla.local/pyodide/",F={"pyodide.asm.wasm":"application/wasm","python_stdlib.zip":"application/zip","pyodide-lock.json":"application/json"},of=window.fetch;
+  window.fetch=function(u,o){var n=String(u&&u.url||u).split("?")[0].split("/").pop();if(F[n]&&String(u&&u.url||u).indexOf("kodla.local")>=0)return Promise.resolve(new Response(B[n],{status:200,headers:{"Content-Type":F[n]}}));return of.call(window,u,o)};
+  var p=await loadPyodide({indexURL:base,lockFileURL:base+"pyodide-lock.json"});
+  p.runPython(PYHELP);PY=p;PYS="ok";setStat("🐍 Python");
+ })().catch(pyFail);
+}
+function pyRun(){if(!PY)return runPy(psrc,pin);try{var x=PY.globals.get("__run")(psrc,PY.toPy(pin)).toJs();return {out:x[0],err:x[2]||null,need:x[1]?"":undefined}}catch(e){return {out:"",err:String(e)}}}
+pnum();
+render();renderStats();
+setTimeout(pyLoad,1200);
+</script>
+</body>
+</html>
